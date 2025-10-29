@@ -1,7 +1,4 @@
-import React from 'react';
 import '../App.css';
-
-
 
 export default function ControlsPanel({ onToggleTheme, theme }) {
     const isDark = theme === "dark";

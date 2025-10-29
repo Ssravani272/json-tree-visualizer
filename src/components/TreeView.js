@@ -1,16 +1,14 @@
-import React, { forwardRef, useEffect, useState, useCallback } from 'react';
-import ReactFlow, { Background, Controls, useNodesState, useEdgesState, MiniMap, addEdge } from 'reactflow';
+import React, { forwardRef, useEffect, useCallback } from 'react';
+import ReactFlow, { Background, Controls, useNodesState, useEdgesState, addEdge } from 'reactflow';
 import 'reactflow/dist/style.css';
 import { convertJsonToNodesAndEdges } from './JsonToTree';
-import CustomNode from './CustomNode';
 
 const TreeView = forwardRef(({ jsonData, onInit }, ref) => {
     const [nodes, setNodes, onNodesChange] = useNodesState([]);
     const [edges, setEdges, onEdgesChange] = useEdgesState([]);
-    const nodeTypes = { custom: CustomNode };
 
     const handleInit = useCallback((instance) => {
-        if (onInit) onInit(instance); // send instance to parent
+        if (onInit) onInit(instance);
     }, [onInit]);
 
     const onConnect = useCallback(
@@ -35,11 +33,10 @@ const TreeView = forwardRef(({ jsonData, onInit }, ref) => {
         }
     }
 
-
     return (
-        <div className="tree-view">
+        <div ref={ref} className="tree-view" style={{ position: "relative" }}>
             <ReactFlow
-                // nodeTypes={nodeTypes}
+                onNodeClick={(_, node) => navigator.clipboard.writeText(node.data.path)}
                 nodes={nodes.map((n) => ({ ...n, style: { background: getNodeColor(n.data.type) } }))}
                 edges={edges}
                 onNodesChange={onNodesChange}
@@ -48,10 +45,8 @@ const TreeView = forwardRef(({ jsonData, onInit }, ref) => {
                 onInit={handleInit}
                 onConnect={onConnect}
                 ref={ref}
-            // reactFlowInstance={handleInit}
             >
                 <Background />
-                {/* <MiniMap /> */}
                 <Controls />
             </ReactFlow>
         </div>
