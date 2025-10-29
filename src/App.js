@@ -38,14 +38,13 @@ function App() {
           <JsonInput onVisualize={handleVisualize} error={error} />
         </div>
         <div className='tree-panel'>
-          {jsonData && (
+          {jsonData ? (
             <>
-              <SearchBar reactFlowInstance={reactFlowInstance} />
+              <SearchBar reactFlowInstance={reactFlowInstance} treeRef={treeRef} />
               <TreeView ref={treeRef} jsonData={jsonData} onInit={setReactFlowInstance} />
             </>
-          )}
+          ) : (<p>No JSON Data to Generate Tree </p>)}
         </div>
-
       </div>
     </div>
   );
