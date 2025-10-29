@@ -37,6 +37,8 @@
   width: 90%;
   border-radius: 20px;
   border: 1px solid #94a3b8;
+  background-color: transparent;
+  color: #94a3b8;
 }
 
 .error {
@@ -63,17 +65,31 @@
   height: 100%;
   width: 100%;
   padding: 45px 0px;
+  flex: 0 0 30%;
+  overflow-y: auto;
 }
 
 .json-input {
   width: 100%;
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
 }
 
-.json-btn {
-  width: 100px;
-  height: 30px;
+.json-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.gen-btn {
+  width: 150px;
+  height: 32px;
   border-radius: 20px;
   border: 1px solid #94a3b8;
+  background-color: transparent;
+  color: #94a3b8;
+  font-weight: bold;
+  font-size: 14px;
 }
 
 .tree-panel {
@@ -81,6 +97,10 @@
   flex-direction: column;
   height: 100%;
   width: 100%;
+  flex: 1;
+  overflow: hidden;
+  text-align: center;
+  justify-content: center;
 }
 
 .controls-panel {
@@ -168,6 +188,9 @@
   border-radius: 30px;
   padding: 0 10px;
   border: 1px solid #94a3b8;
+  background-color: transparent;
+  color: #94a3b8;
+  font-weight: bold;
 }
 
 .search-btn {
@@ -176,4 +199,36 @@
   border-radius: 50px;
   text-align: center;
   border: 1px solid #94a3b8;
+  background-color: transparent;
+  color: #94a3b8;
+  font-weight: bold;
+}
+
+.download-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50px;
+  border: 1px solid #94a3b8;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  color: #94a3b8;
+  font-weight: bold;
+}
+
+.msg {
+  margin: 0;
+  padding: 0 10px;
+}
+
+.clear-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50px;
+  border: 1px solid #94a3b8;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  color: #94a3b8;
+  font-weight: bold;
 }
